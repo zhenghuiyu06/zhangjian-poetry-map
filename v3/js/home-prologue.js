@@ -22,7 +22,6 @@
   const viewerPage = document.getElementById('prologue-viewer-page');
   const prev = document.getElementById('prologue-viewer-prev');
   const next = document.getElementById('prologue-viewer-next');
-  const openingVideo = document.getElementById('home-opening-video');
   let viewerIndex = 0;
   let viewerRequested = 0;
   let viewerRequestId = 0;
@@ -32,34 +31,17 @@
   let requestId = 0;
   let timer;
   let visible = true;
-  let openingVisible = !('IntersectionObserver' in window);
-  let wantsAutoplay = ['', '#top', '#home-opening'].includes(location.hash);
 
   const pathFor = (i) => 'assets/prologue/slides/slide-' + String(i + 1).padStart(2, '0') + '.webp';
   const wrap = (i) => (i + titles.length) % titles.length;
 
-  function introActive() {
-    return document.documentElement.classList.contains('intro') &&
-      !document.documentElement.classList.contains('intro-done');
-  }
-
   function schedule() {
     clearTimeout(timer);
-    const clipPlaying = !openingVideo.paused && !openingVideo.ended;
-    if (!reducedMotion.matches && visible && !document.hidden && !introActive() && !viewer.open && !clipPlaying) {
+    const opening = document.documentElement.classList.contains('intro') &&
+      !document.documentElement.classList.contains('intro-done');
+    if (!reducedMotion.matches && visible && !document.hidden && !opening && !viewer.open) {
       timer = setTimeout(() => show(index + 1, false), 3000);
     }
-  }
-
-  function syncPlayback() {
-    if (!openingVisible || document.hidden || viewer.open) {
-      if (!openingVideo.paused) openingVideo.pause();
-    } else if (wantsAutoplay && !introActive() && !reducedMotion.matches && !openingVideo.error) {
-      wantsAutoplay = false;
-      openingVideo.muted = true;
-      openingVideo.play().catch(schedule);
-    }
-    schedule();
   }
 
   function preload(i) {
@@ -142,7 +124,6 @@
     viewerImage.alt = titles[0];
     updateViewer();
     viewer.showModal();
-    syncPlayback();
     preload(1);
   }
 
@@ -161,7 +142,7 @@
   viewer.addEventListener('close', () => {
     ++viewerRequestId;
     openViewerButton.focus({ preventScroll: true });
-    syncPlayback();
+    schedule();
   });
   if (typeof viewer.showModal === 'function') openViewerButton.hidden = false;
 
@@ -171,29 +152,16 @@
     event.preventDefault();
     show(requested + (event.key === 'ArrowRight' ? 1 : -1), true);
   });
-  document.getElementById('home-opening-skip').addEventListener('click', () => {
-    wantsAutoplay = false;
-    openingVideo.pause();
-  });
-  openingVideo.addEventListener('play', () => {
-    wantsAutoplay = false;
-    schedule();
-  });
-  ['pause', 'ended', 'error'].forEach((event) => openingVideo.addEventListener(event, schedule));
-  document.addEventListener('visibilitychange', syncPlayback);
+  document.addEventListener('visibilitychange', schedule);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       schedule();
     }, { threshold: 0.15 }).observe(imageButton);
-    new IntersectionObserver(([entry]) => {
-      openingVisible = entry.intersectionRatio >= 0.15;
-      syncPlayback();
-    }, { threshold: 0.15 }).observe(openingVideo);
   }
-  const introObserver = new MutationObserver(syncPlayback);
+  const introObserver = new MutationObserver(schedule);
   introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  reducedMotion.addEventListener('change', syncPlayback);
+  reducedMotion.addEventListener('change', schedule);
   preload(1);
-  syncPlayback();
+  schedule();
 })();

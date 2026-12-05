@@ -1,34 +1,3 @@
-.home-opening {
-  position: relative;
-  background: #1b373b;
-}
-.home-opening video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-}
-.home-opening-skip {
-  position: absolute;
-  top: clamp(8px, 1.2vw, 16px);
-  right: clamp(8px, 1.2vw, 16px);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid #d8c8a1;
-  border-radius: 999px;
-  background: #fbf7ee;
-  color: #194b48;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.home-opening-skip:hover { background: #eee3cd; }
-.home-opening-skip:focus-visible { outline: 3px solid #ead7a3; outline-offset: 3px; }
-
 /* Original presentation pages, displayed as undistorted images. */
 .home-prologue {
   background: #f4ecdd;
