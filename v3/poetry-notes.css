@@ -1,0 +1,109 @@
+.shihua-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.3rem;
+  margin: 0 0 .9rem;
+}
+.shihua-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  padding: .45em .9em;
+  background: #f9eee2;
+  border: 1px solid #d7ae96;
+  border-radius: 5px;
+  color: #963a28;
+  font: 700 1.08rem/1.4 var(--serif);
+}
+.shihua-links button span {
+  font: 500 .86rem/1.4 system-ui, sans-serif;
+  color: #754530;
+}
+.shihua-links button i { font-style: normal; }
+.shihua-links button:hover { background: #f3e1ce; }
+.shihua {
+  margin-top: 1.6rem;
+  overflow-wrap: anywhere;
+  color: #193b4a;
+}
+.shihua-group {
+  padding: 1.25rem clamp(.9rem, 3vw, 1.7rem) .5rem;
+  border: 1px solid #dcc9ac;
+  border-radius: .45rem;
+  background: #fffaf1;
+}
+.shihua-group + .shihua-group { margin-top: 1.25rem; }
+.shihua-group h3 {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  margin: 0 0 .8rem;
+  color: #993928;
+  font: bold clamp(1.55rem, 3vw, 1.95rem)/1.4 var(--serif);
+  letter-spacing: .055em;
+  scroll-margin-top: 3.5rem;
+}
+.shihua-group h3::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #d6b596;
+}
+.shihua-item { scroll-margin-top: 4rem; }
+.shihua-item + .shihua-item { border-top: 1px solid #e6d9c6; }
+.shihua-item summary {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: .85rem .3rem .85rem 0;
+  font: 700 1.12rem/1.55 var(--serif);
+  color: #173f55;
+}
+.shihua-item summary::-webkit-details-marker { display: none; }
+.shihua-item summary::after {
+  content: "";
+  flex: none;
+  width: .48em;
+  height: .48em;
+  border: solid #9c5538;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.shihua-item[open] summary::after { transform: rotate(225deg); }
+.shihua-item[open] summary, .shihua-item summary:hover { color: #933c29; }
+.shihua-text {
+  max-width: 48rem;
+  margin: 0 auto 1.25rem;
+  line-height: 1.85;
+}
+.shihua-text dl { margin: 0; }
+.shihua-text dt {
+  margin: .8rem 0 .2rem;
+  font-weight: 700;
+  color: #2f615e;
+}
+.shihua-text dd { margin: 0; white-space: pre-line; }
+.shihua-text dd:first-of-type {
+  border-left: 3px solid #b78854;
+  background: #f6efe1;
+  padding: .7rem 1rem;
+  font: 1.1rem/1.95 "Songti SC", "SimSun", serif;
+}
+.shihua-source, .shihua-credit, .shihua-note {
+  margin: .9rem 0 0;
+  font-size: .9rem;
+  color: #596459;
+}
+.shihua-note { margin-top: 0; color: #805033; }
+@media (max-width: 540px) {
+  .shihua-links { gap: .5rem; }
+  .shihua-links button {
+    padding-inline: .6em;
+    font-size: 1rem;
+    gap: .4em;
+  }
+  .shihua-item summary { font-size: 1.04rem; }
+  .shihua-text dd:first-of-type { padding: .6rem .8rem; }
+}

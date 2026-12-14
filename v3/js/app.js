@@ -17,9 +17,12 @@
       .some(value=>value?.includes($('map-query').value.trim())));
   const stampKeys = new Set();
   const readings = window.JIANGHAI_POEM_READINGS || {};
+  const localNotes = window.JIANGHAI_POETRY_NOTES || {};
   const mediaByTitle = new Map((window.JIANGHAI_POETRY_MEDIA || []).map(work => [work.title, work]));
   const query = (p, term) => [p.name,p.title,p.region,p.description].some(s => s.includes(term))
-    || Boolean(readings[p.id]?.some(poem => poem.title.includes(term) || poem.lines.some(line => line.includes(term))));
+    || Boolean(readings[p.id]?.some(poem => poem.title.includes(term) || poem.lines.some(line => line.includes(term))))
+    || Object.values(localNotes[p.id] || {}).some(entries =>
+      entries.some(entry => [entry.title, entry.original, entry.source].some(value => value.includes(term))));
   // Only redirect old IDs when the revised catalogue still lists the same place.
   const legacyNumbers = {
     'intro-2':51,'intro-3':43,'intro-4':36,'intro-5':49,'intro-7':52,'intro-10':53,'intro-11':54,
@@ -312,11 +315,46 @@
     if (!cards.length) return '';
     return '<section class="place-nearby-culture"><h3>本境非遗与风味推荐</h3><div class="nearby-culture-grid">'+cards.join('')+'</div></section>';
   }
+  function noteEntry(entry) {
+    const field = (label, value) => value
+      ? '<dt>'+label+'</dt><dd>'+esc(value)+'</dd>'
+      : '';
+    return '<details class="shihua-item">'+
+      '<summary><span>'+esc(entry.title)+'</span></summary>'+
+      '<div class="shihua-text">'+
+        (entry.note ? '<p class="shihua-note">'+esc(entry.note)+'</p>' : '')+
+        '<dl>'+field(entry.preface ? '前言摘录' : '原文', entry.original)+
+        field('白话译文', entry.translation)+field('解读', entry.comment)+'</dl>'+
+        '<p class="shihua-source">出处　'+esc(entry.source)+'</p>'+
+      '</div></details>';
+  }
+  function noteSections(placeId) {
+    const groups = localNotes[placeId];
+    if (!groups) return { links: '', sections: '' };
+    const names = { readings: '历代诗话', stories: '地方掌故', context: '盐场背景' };
+    const links = [];
+    const sections = [];
+    for (const [key, entries] of Object.entries(groups)) {
+      const heading = names[key];
+      const id = 'shihua-' + key;
+      links.push('<button type="button" data-notes-target="'+id+'">'+heading+
+        '<span>'+entries.length+' 则</span><i aria-hidden="true">↓</i></button>');
+      sections.push('<section class="shihua-group" aria-labelledby="'+id+'">'+
+        '<h3 tabindex="-1" id="'+id+'">'+heading+'</h3>'+
+        entries.map(noteEntry).join('')+'</section>');
+    }
+    return {
+      links: '<div class="shihua-links">'+links.join('')+'</div>',
+      sections: '<div class="shihua">'+sections.join('')+
+        '<p class="shihua-credit">《清代南通地方诗话七种》选辑 · 徐毅整理</p></div>'
+    };
+  }
   function renderPlace(p){
     $('place-content').querySelectorAll('audio, video').forEach(media => media.pause());
     state.place=p.id;
     const hasPoem = hasPoemMedia(p);
     const hasPhotos = Boolean(window.placePhotos?.[p.id]?.length);
+    const notes = noteSections(p.id);
     $('place-content').innerHTML='<p class="eyebrow">'+esc(p.region)+' / 地点与文献</p><h2 id="place-title" class="site-heading">'+esc(p.name)+'</h2>'+
       '<div class="place-actions"><button type="button" class="button" id="travel-toggle" aria-expanded="false" aria-controls="place-maps">前往此地<span aria-hidden="true">▾</span></button>'+
       '<button type="button" class="button" id="toggle-favorite" aria-pressed="false">收藏此地点</button>'+
@@ -328,10 +366,11 @@
         '<button type="button" class="place-tab" role="tab" data-place-tab="walk" aria-selected="false">走读与笔记</button>'+
       '</div>'+
       '<div class="place-tab-panel" data-place-panel="poem">'+
+        notes.links+
         '<div class="place-editorial-grid'+(hasPhotos?' has-photos':'')+'">'+
           (hasPhotos?'<div class="place-editorial-media"></div>':'')+
           '<div class="place-editorial-copy"><p class="entry-text">'+esc(p.description)+'</p>'+readingNote(p)+poemReadings(p)+(p.id==='catalog-23'?verseReader():'')+poemFilm(p)+chronicleFilms(p)+'</div>'+
-        '</div>'+
+        '</div>'+notes.sections+
       '</div>'+
       '<div class="place-tab-panel" data-place-panel="book" hidden>'+
         '<ul class="reference-list"><li><h3 tabindex="-1" id="place-book">《'+esc(p.title)+'》</h3>'+
@@ -340,6 +379,20 @@
       '</div>'+
       '<div class="place-tab-panel" data-place-panel="walk" hidden></div>';
     showPlacePhotos(p);
+    $('place-content').querySelectorAll('.shihua-item').forEach(item => {
+      item.addEventListener('toggle', () => {
+        if (item.open && item.getBoundingClientRect().bottom > mapDialog.getBoundingClientRect().bottom) {
+          item.scrollIntoView({block:'start'});
+        }
+      });
+    });
+    $('place-content').querySelectorAll('[data-notes-target]').forEach(button => {
+      button.addEventListener('click', () => {
+        const heading = $(button.dataset.notesTarget);
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start'});
+      });
+    });
     function switchPlaceTab(name){
       for(const btn of $('place-content').querySelectorAll('[data-place-tab]')){
         btn.setAttribute('aria-selected', String(btn.dataset.placeTab===name));
