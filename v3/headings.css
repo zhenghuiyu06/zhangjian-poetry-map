@@ -1,7 +1,7 @@
 /* Shared title typography for pages, sections and detail dialogs. */
 :root {
   --heading-ink: #923b2f;
-  --heading-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --heading-family: var(--serif, "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif);
   --heading-size: clamp(32px, 3.4vw, 49px);
 }
 :root body :is(h1, h2).site-heading {

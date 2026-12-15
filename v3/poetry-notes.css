@@ -34,14 +34,20 @@
   background: #fffaf1;
 }
 .shihua-group + .shihua-group { margin-top: 1.25rem; }
+.shihua-group h3,
+.shihua-item summary {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: .015em;
+}
 .shihua-group h3 {
   display: flex;
   align-items: center;
   gap: .7em;
   margin: 0 0 .8rem;
   color: #993928;
-  font: bold clamp(1.55rem, 3vw, 1.95rem)/1.4 var(--serif);
-  letter-spacing: .055em;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  line-height: 1.4;
   scroll-margin-top: 3.5rem;
 }
 .shihua-group h3::after {
@@ -58,7 +64,8 @@
   justify-content: space-between;
   list-style: none;
   padding: .85rem .3rem .85rem 0;
-  font: 700 1.12rem/1.55 var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.55;
   color: #173f55;
 }
 .shihua-item summary::-webkit-details-marker { display: none; }
