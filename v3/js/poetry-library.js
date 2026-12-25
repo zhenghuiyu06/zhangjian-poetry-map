@@ -210,11 +210,12 @@
   }
 
   function hashTitle() {
-    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+    // 早先诗题误作「琅山」，旧链接仍指到《狼山》
+    try { return decodeURIComponent(location.hash.slice(1)).replace(/^琅山$/, '狼山'); } catch { return ''; }
   }
 
   function update(preferred) {
-    const term = query.value.trim();
+    const term = query.value.trim().replace(/紫?琅山/g, '狼山');
     const filtered = works.filter(work => (!format.value || work[format.value]) &&
       (work.title.includes(term) || work.lines?.some(line => line.includes(term)) || work.description?.includes(term)));
     const selected = filtered.includes(preferred) ? preferred : filtered[0];

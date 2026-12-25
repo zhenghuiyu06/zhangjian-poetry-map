@@ -370,7 +370,7 @@ window.JIANGHAI_POETRY_MEDIA = [
     ]
   },
   {
-    "title": "琅山",
+    "title": "狼山",
     "bookNotes": [
       "薄笨：一种粗简之车。",
       "笠云亭：狼山中亭名。"

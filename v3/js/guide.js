@@ -14,7 +14,7 @@ window.JIANGHAI_FILMS = new Map([
     ['catalog-07', ['过排河观', 'guopaiheguan', '张梦颖', '徐毅']],
     ['catalog-10', ['中秋宋宅楼中对月', 'songzhai', '梁佳琪', '徐毅']],
     ['catalog-23', ['盆松', 'pensong', '宋若琳', '徐毅']],
-    ['catalog-50', ['琅山', 'langshan', '樊萌', '蒋华']]
+    ['catalog-50', ['狼山', 'langshan', '樊萌', '蒋华']]
   ]);
 
 window.JIANGHAI_FEATURED_WALKS = {

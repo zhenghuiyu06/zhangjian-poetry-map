@@ -543,7 +543,7 @@
   const askForm=$('catalog-question');
   askForm.addEventListener('submit',event=>{
     event.preventDefault();
-    const input=askForm.elements.question.value.trim().replace(/[《》？?，。、\s]/g,'');
+    const input=askForm.elements.question.value.trim().replace(/[《》？?，。、\s]/g,'').replace(/紫?琅山/g,'狼山');
     const result=$('catalog-answer');
     result.replaceChildren();
     const matches=places.filter(p=>input.includes(p.name.replace(/\s/g,'')) || (films.has(p.id) && input.includes(films.get(p.id)[0])));

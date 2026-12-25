@@ -53,13 +53,15 @@
     const readings = window.JIANGHAI_POEM_READINGS;
     const culture = window.JIANGHAI_CULTURE;
     const byId = id => catalog.find(place => place.id === id);
-    const text = question.normalize('NFKC').trim();
+    const text = question.normalize('NFKC').trim().replace(/紫?琅山/g, '狼山');
     const namedArea = districts.find(d => text.includes(d.name) || (d.id === 'nantong' && /南通市区|南通城区|市中心|市区/.test(text)));
+    // 《狼山》《青龙港》的诗题就是地名：没提到诗，就当是在问地方
+    const isPlaceName = title => title in aliases || catalog.some(place => place.name.includes(title));
     const poemMatch = Object.entries(readings).flatMap(([id, poems]) => poems.map(poem => ({ id, poem })))
-      .filter(({ poem }) => text.includes(poem.title) || poem.lines.some(line => text.includes(line.split(/[，。]/)[0]) && line.split(/[，。]/)[0].length >= 5))
+      .filter(({ poem }) => (text.includes(poem.title) && (!isPlaceName(poem.title) || /[《》诗读诵]/.test(text))) || poem.lines.some(line => line.split(/[，。？！；]/).some(half => half.length >= 5 && text.includes(half))))
       .sort((a, b) => b.poem.title.length - a.poem.title.length)[0];
     const placeMatch = catalog.filter(p => text.includes(p.name)).sort((a, b) => b.name.length - a.name.length)[0]
-      || byId('catalog-' + Object.keys(aliases).find(alias => text.includes(alias)));
+      || byId('catalog-' + aliases[Object.keys(aliases).find(alias => text.includes(alias))]);
     const theme = Object.keys(themes).find(key => themes[key].match.test(text));
     const namedFood = culture.food.find(item => text.includes(item.title));
     const namedHeritage = culture.heritage.find(item => text.includes(item.title));

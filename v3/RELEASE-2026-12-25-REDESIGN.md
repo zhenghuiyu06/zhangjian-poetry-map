@@ -39,6 +39,12 @@
 
 照头像原图重新建模，带骨骼。动作见 [model/README.md](model/README.md)。[演讲版](https://loveeti.top/talk/) 用的是同一个模型。
 
+## 诗题更正
+
+- 张謇那首“春尽催游兴，城南薄笨劳”的诗题，原先写作《琅山》，按团队意见统一改为《狼山》：首页、诗歌影音、地点卡、走读任务、诗注、动效版第 16 页、原版 PPT 第 16 页的图片、演讲版。山名别称“紫琅山”和书名《紫琅诗话》不动。
+- 旧链接 `poetry.html#琅山` 仍会打开《狼山》，搜“琅山”“紫琅山”也找得到。
+- 《狼山》《青龙港》的诗题就是地名，小通现在会分辨问的是诗还是地方；另外修好了只说“狼山”“濠河”“圆陀角”这类简称时答不上来的问题。
+
 ## 移除的文件
 
 `build-derived.mjs`、`home-guide.html`、`exhibit-entry.html`（会把首页盖回早期版本），`js/xiaotong-character.mjs`、`js/build-xiaotong-model.mjs`（旧小通），`assets/xiaotong-wolf-avatar.png`（换成 WebP），`js/home-map.js`（换成 `js/home.js`），`intro.css`、`assets/jianghai-title.woff`（已无页面使用），`qa/check-merged-home.cjs`（换成 `qa/check-home.cjs`）。
