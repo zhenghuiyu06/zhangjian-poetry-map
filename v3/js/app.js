@@ -502,7 +502,7 @@
   window.addEventListener('hashchange',route);
   const grouped=new Map();
   for(const p of places){if(!grouped.has(p.title))grouped.set(p.title,[]);grouped.get(p.title).push(p);}
-  let limit=16;
+  let limit=innerWidth<700?8:16;
   $('book-region').innerHTML='<option value="">全部</option>'+districts.map(d=>'<option value="'+d.id+'">'+d.name+'</option>').join('');
   function drawBooks(){
     const term=$('book-query').value.trim(),area=$('book-region').value;
@@ -511,7 +511,7 @@
     $('book-grid').innerHTML=matched.slice(0,limit).map(([title,entries])=>'<article class="book-card"><p class="eyebrow">'+[...new Set(entries.map(p=>p.region))].join(' · ')+'</p><h3>《'+esc(title)+'》</h3>'+entries.map(p=>'<p>'+toPlace(p)+(p.pages?' · '+esc(p.pages):'')+'</p>').join('')+bookActions(entries[0])+'</article>').join('');
     $('book-more').hidden=limit>=matched.length;
   }
-  $('book-query').oninput=$('book-region').onchange=()=>{limit=16;drawBooks();};
+  $('book-query').oninput=$('book-region').onchange=()=>{limit=innerWidth<700?8:16;drawBooks();};
   $('book-more').onclick=()=>{limit+=16;drawBooks();};
   $('map-query').oninput=draw;
   function setRegion(id){

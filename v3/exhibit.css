@@ -1,0 +1,109 @@
+/* 展览页：在原有样式之上统一字号、颜色和版面。这个文件最后载入 */
+:root {
+  --paper: var(--zs-paper); --card: var(--zs-card); --ink: var(--zs-ink); --sea: var(--zs-river); --jade: var(--zs-jade); --seal: var(--zs-seal); --line: #dccfb5; --muted: var(--zs-ink-2);
+  --serif: var(--zs-song); --heading-ink: var(--zs-title); --heading-family: var(--zs-song); --heading-size: clamp(31px, 3.5vw, 48px);
+}
+html { scroll-padding-top: calc(var(--zs-head) + 64px); }
+body { background: var(--zs-paper); font: 17px/1.75 var(--zs-sans); }
+[id] { scroll-margin-top: 0; }
+.frame { width: min(1240px, 100% - var(--zs-side) * 2); }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--zs-seal); font: 650 15px/1.5 var(--zs-sans); letter-spacing: .06em; text-transform: none; }
+.section .eyebrow::before { content: ""; width: 34px; height: 2px; background: repeating-linear-gradient(90deg, var(--zs-thread) 0 7px, transparent 7px 11px); }
+.hero { grid-template-columns: .92fr 1.08fr; padding: clamp(26px, 3vw, 44px) 0 30px; }
+.hero .eyebrow span { font-size: 15px; }
+.hero h1#hero-title { font-size: clamp(52px, 6vw, 88px); margin: .22em 0 .1em; }
+.subtitle { font-size: clamp(16px, 1.45vw, 20px); letter-spacing: .04em; }
+.hero-note { font-size: 17px; line-height: 1.8; margin: 16px 0 20px; }
+.host, .hero-art figcaption { font-size: 14px; letter-spacing: 0; }
+.button, .filters button, .stamp-row button { font-size: 15.5px; border-radius: 999px; min-height: 42px; padding: 6px 17px; font-weight: 600; }
+/* 阅读栏的四个标签排成一行，不折 */
+#station-tabs { flex-wrap: nowrap; gap: 6px; }
+#station-tabs button { flex: 1 1 auto; padding-inline: clamp(10px, .8vw + 2px, 17px); white-space: nowrap; }
+@media (max-width: 480px) { .map-card .filters { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; } .map-card .filters button { flex: none; padding-inline: 11px; } }
+.ribbon-head { display: none; }
+.ribbons { gap: 8px; padding: 0 0 4px; }
+.ribbon { grid-template-columns: auto 1fr; grid-template-rows: auto auto; justify-items: start; align-content: center; gap: 0 10px; min-height: 84px; padding: 12px 16px; border-radius: 4px; transition: transform .35s var(--zs-ease), box-shadow .35s; }
+.ribbon i { grid-row: 1 / 3; align-self: center; font: 700 15px/1 var(--zs-sans); color: var(--zs-seal); }
+.ribbon strong { writing-mode: horizontal-tb; font-size: 22px; line-height: 1.35; letter-spacing: .06em; }
+.ribbon small { font-size: 14px; line-height: 1.4; color: #3f585f; }
+.ribbon:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(24, 54, 66, .16); }
+
+/* 分区导航：滚到哪儿亮到哪儿 */
+.ex-nav { margin-top: 26px; }
+.ex-nav p { max-width: 40em; color: var(--zs-ink-2); }
+.ex-nav > div { position: relative; }
+main { --stick: var(--zs-head); }
+.ex-nav { display: contents; }
+.ex-nav > p { margin-top: 24px; }
+.ex-nav > div { position: sticky; top: var(--zs-head); z-index: 40; display: flex; gap: 4px; overflow-x: auto; margin: 12px calc(var(--zs-side) * -1) 0; padding: 0 var(--zs-side); background: #f6f1e6; border-block: 1px solid var(--line); scrollbar-width: none; }
+.ex-nav > div::-webkit-scrollbar { display: none; }
+.ex-nav a { position: relative; flex: none; padding: 0 16px; color: var(--zs-ink); font-weight: 550; font-size: 16px; line-height: 50px; text-decoration: none; }
+.ex-nav a::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2.5px; background: repeating-linear-gradient(90deg, var(--zs-thread) 0 9px, transparent 9px 14px); clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--zs-ease); }
+.ex-nav a:hover::after, .ex-nav a[aria-current]::after { clip-path: inset(0); }
+.ex-nav a[aria-current] { color: var(--zs-title); font-weight: 700; }
+
+.section { margin-top: 0; padding: clamp(44px, 5vw, 74px) 0; border-top: 1px solid var(--line); }
+#map { border-top: 0; padding-top: clamp(30px, 3vw, 44px); }
+.section-heading { align-items: end; margin-bottom: 22px; }
+.section-heading > p { font-size: 16.5px; }
+.muted, .source, .warning, .map-caption { font-size: 15px; }
+
+/* 地图放大，右边的阅读栏和它一样高、自己滚动 */
+.map-layout { grid-template-columns: minmax(0, 1.95fr) minmax(330px, 1fr); gap: 16px; align-items: stretch; }
+.map-card, .station-card, .card, .book-card, .travel-card, .first-card { border-radius: 6px; border-color: #e2d6bd; box-shadow: 0 10px 30px rgba(33, 44, 48, .06); }
+.map-viewport { aspect-ratio: 760 / 520; }
+.map-search { font-size: 16px; }
+.map-search input, .book-controls input, .book-controls select, #ask input { font-size: 16.5px; min-height: 46px; border-radius: 8px; }
+.atlas-bar strong { font: 700 18px/1.4 var(--zs-song); }
+#map-modes button { font-size: 15px; min-height: 38px; }
+.station-card { position: relative; display: flex; flex-direction: column; min-height: 560px; overflow: hidden; }
+.station-header { padding: 18px 20px 4px; }
+.station-header .eyebrow { font-size: 14.5px; }
+.station-header h3 { font-size: 27px; }
+.station-body { flex: 1 1 0; min-height: 320px; max-height: none; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; font-size: 16.5px; }
+.station-body :is(a, button) { font-size: 16.5px; }
+.map-ask { font-size: 15.5px; }
+
+/* 年表、第一：横着翻，不再占好几屏 */
+.ex-turn { display: flex; gap: 8px; margin-left: auto; }
+.ex-turn button { width: 44px; height: 44px; border: 1.5px solid var(--zs-river); border-radius: 50%; background: none; color: var(--zs-river); font: 400 26px/1 var(--zs-song); cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.ex-turn button:hover:not(:disabled) { background: var(--zs-river); color: #fff7e6; }
+.ex-turn button:disabled { opacity: .28; cursor: default; }
+.section-heading:has(.ex-turn) > p { flex: 1 1 14rem; }
+.timeline, .first-grid { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #cbbd9d transparent; margin-inline: calc(var(--zs-side) * -1); padding: 4px var(--zs-side) 16px; scroll-padding: var(--zs-side); }
+.timeline { position: relative; }
+.timeline li { position: relative; flex: 0 0 262px; scroll-snap-align: start; padding: 46px 26px 0 0; border: 0; }
+.timeline li::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 3px; background: repeating-linear-gradient(90deg, var(--zs-thread) 0 14px, transparent 14px 22px); }
+.timeline li::after { content: ""; position: absolute; left: 0; top: 11px; width: 17px; height: 17px; border: 3px solid var(--zs-seal); border-radius: 50%; background: var(--zs-paper); }
+.timeline b { display: block; color: var(--zs-title); font: 700 31px/1.2 var(--zs-song); }
+.timeline h3 { margin: 4px 0 6px; font-size: 20px; }
+.timeline p { font-size: 16px; line-height: 1.75; }
+.first-grid { gap: 14px; }
+.first-card { flex: 0 0 300px; scroll-snap-align: start; display: flex; flex-direction: column; padding: 20px 22px 12px; }
+.first-card h3 { font-size: 22px; }
+.first-card blockquote, .first-card p { font-size: 16px; line-height: 1.75; }
+.first-card > :last-child { margin-top: auto; }
+
+.book-controls label { font-size: 15.5px; }
+.book-grid { gap: 14px; }
+.book-card { padding: 18px 18px 14px; border-left: 0; border-top: 3px solid var(--zs-gold); }
+.book-card h3 { font-size: 20px; line-height: 1.45; }
+.book-card p { font-size: 15.5px; }
+.book-card .actions { gap: 6px; }
+.book-card .button { min-height: 38px; padding: 4px 12px; font-size: 14.5px; }
+.travel-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.travel-card p, .card p { font-size: 16px; }
+.play-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+.card { padding: 22px; }
+.quiz-options button { min-height: 46px; padding: 8px 16px; border: 1px solid #cfc2a3; border-radius: 8px; background: #fffef9; color: var(--zs-ink); font-size: 16px; cursor: pointer; transition: border-color .2s, background .2s; }
+.quiz-options button:hover { border-color: var(--zs-jade); background: #eaf3ec; }
+
+/* 地点详情 */
+dialog { border-color: #d8c79d; border-radius: 10px; }
+.dialog-inner { padding: 22px 26px 26px; }
+#place-content { font-size: 17px; }
+
+@media (max-width: 960px) { .map-layout { grid-template-columns: minmax(0, 1fr); } .station-card { min-height: 0; } .station-body { flex: none; max-height: 420px; min-height: 0; } .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; } .hero-art { order: -1; } .ribbons { display: flex; overflow-x: auto; margin-inline: calc(var(--zs-side) * -1); padding-inline: var(--zs-side); scrollbar-width: none; } .ribbon { flex: 0 0 132px; } .map-viewport { aspect-ratio: 1 / 1.02; } }
+@media (max-width: 800px) { .timeline li { display: block; } }
+@media (max-width: 560px) { body { font-size: 16.5px; } .book-grid { grid-template-columns: minmax(0, 1fr); } .timeline li { flex-basis: 236px; } .first-card { flex-basis: 270px; } .section-heading > p { margin-top: 6px; } .ex-turn { display: none; } }

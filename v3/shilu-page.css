@@ -1,0 +1,21 @@
+/* 诗歌档案：只留首页没有的部分（八首诗、诗与风景、诗境注释） */
+:root { --paper: var(--zs-paper); --ink: var(--zs-ink); --seal: var(--zs-seal); --river: var(--zs-river); --serif: var(--zs-song); --sans: var(--zs-sans); }
+html { scroll-padding-top: calc(var(--zs-head) + 10px); }
+body { background: var(--zs-paper); font: 17px/1.8 var(--zs-sans); }
+.tour-hero, .seven-gates, #two-views, #explore, #route, #desk, #method { display: none !important; }
+.section { padding: clamp(46px, 5vw, 78px) var(--zs-side) !important; }
+.section > * { max-width: var(--zs-w); margin-inline: auto; }
+.section-head { max-width: var(--zs-w); }
+.section :is(h1, h2) { color: var(--zs-title); font: 700 clamp(33px, 4vw, 54px)/1.26 var(--zs-song) !important; letter-spacing: .02em; }
+.section .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--zs-seal); font: 650 15px/1.5 var(--zs-sans); letter-spacing: .08em; }
+.section .eyebrow::before { content: ""; width: 34px; height: 2px; background: repeating-linear-gradient(90deg, var(--zs-thread) 0 7px, transparent 7px 11px); }
+.section-head p { font-size: 17px; }
+.archive { background: var(--zs-paper) !important; }
+.archive-tools input { font-size: 17px; }
+.filter { font-size: 16px !important; min-height: 44px; }
+.poem-card { border-radius: 5px !important; background: var(--zs-card) !important; box-shadow: 0 12px 34px rgba(33, 44, 48, .07); }
+.poem-card :is(h3, .poem-title) { font: 700 22px/1.45 var(--zs-song) !important; }
+.poem-card :is(p, small, span) { font-size: 15.5px; }
+.journey { --heading-ink: #f8dfb4; }
+.journey h2 { color: #f8dfb4 !important; }
+.passport-stamp small { font-size: 13.5px; }

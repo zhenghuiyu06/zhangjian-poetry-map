@@ -1,0 +1,14 @@
+{
+  "name": "loveeti-talk",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --target=es2021 --format=iife --outfile=talk.js"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f2e9">
   <meta name="description" content="张謇诗路诗歌地图：沿诗歌地点与人物线索漫游南通。">
   <title>诗歌地图｜张謇诗路 · 南通漫游</title>
-  <link rel="canonical" href="https://loveeti.top/research.html">
+  <link rel="canonical" href="https://loveeti.top/v3/research.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="张謇诗路 · 南通漫游">
@@ -21,45 +21,42 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143c5a'/%3E%3Cpath d='M14 44c10-3 13-24 26-25 6 0 10 5 10 11 0 9-9 15-21 15' fill='none' stroke='%23f3e9cf' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='42' r='5' fill='%23a94a35'/%3E%3C/svg%3E">
   <style>
-    :root{--paper:#f6f2e9;--ink:#17252b;--river:#15394f;--line:rgba(23,37,43,.16);--serif:"Songti SC","STSong","Noto Serif SC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-    *{box-sizing:border-box}
-    html,body{width:100%;height:100%;margin:0}
-    body{min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans)}
-    a{color:inherit}a:focus-visible{outline:3px solid #a64634;outline-offset:3px}
-    .skip{position:absolute;top:-70px;left:14px;z-index:3;padding:10px 14px;background:var(--river);color:white;border-radius:4px}.skip:focus{top:12px}
-    .research-header{z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;padding:11px clamp(16px,3.5vw,52px);border-bottom:1px solid var(--line);background:#f8f6ef}
-    .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.07em;white-space:nowrap}
-    .seal{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#a64634;color:#fff7e8;font-size:12px;line-height:1.05;text-align:center}
-    .research-actions{display:flex;align-items:center;gap:9px}
-    .research-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:7px 16px;border:1px solid rgba(21,57,79,.24);border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
-    .research-actions a:first-child{background:var(--river);border-color:var(--river);color:white}.research-actions a:first-child:hover{background:#245970}
-    .research-actions a:last-child{background:white;color:var(--river)}.research-actions a:last-child:hover{background:#e4eeed}
-    .research-context{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:50px;padding:8px clamp(16px,3.5vw,52px);background:#eaf0ed;border-bottom:1px solid var(--line);font-size:13px}
-    .research-context strong{font-family:var(--serif);font-size:16px;color:var(--river)}
-    .research-context span{color:#52636a}
-    iframe{display:block;flex:1 1 auto;width:100%;min-height:0;border:0;background:#160e06}
-    @media(max-width:680px){
-      .research-header{min-height:66px;gap:8px;padding:8px 12px}
-      .brand{font-size:13px;gap:7px;letter-spacing:0}
-      .seal{width:30px;height:30px;font-size:11px}
-      .research-actions{gap:5px}
-      .research-actions a{min-height:40px;padding:6px 9px;font-size:12px}
-      .research-context{padding:6px 12px;min-height:42px}
-      .research-context span{display:none}
-    }
-    @media(max-width:390px){.brand-label{display:none}}
+    html, body { height: 100%; }
+    body { box-sizing: border-box; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; margin: 0; background: #17120c; color: var(--zs-ink); font: 16px/1.6 var(--zs-sans); }
+    body > .zs-head { flex: none; position: relative; padding: 0 var(--zs-side); background: #faf6ec; backdrop-filter: none; }
+    .research-context { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; padding: 9px var(--zs-side); background: var(--zs-paper-2); }
+    .research-context strong { font: 700 20px/1.4 var(--zs-song); color: var(--zs-title); }
+    .research-context span { color: var(--zs-ink-2); font-size: 15px; }
+    .research-context nav { display: flex; gap: 20px; margin-left: auto; }
+    .research-context a { color: var(--zs-river); font-size: 15px; line-height: 34px; text-underline-offset: .3em; }
+    #classic-frame { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+    @media (max-width: 960px) { body { height: 100svh; } .research-context span { display: none; } }
   </style>
   <link rel="stylesheet" href="derived.css">
-  <link rel="stylesheet" href="xiaotong.css?v=dribble">
-  <script defer src="js/xiaotong.js?v=dribble"></script>
+  <link rel="stylesheet" href="xiaotong.css?v=sculpt">
+  <link rel="stylesheet" href="polish.css?v=20261125">
+  <link rel="stylesheet" href="site.css?v=1225">
+  <script defer src="js/polish.js?v=20261125"></script>
+  <script defer src="js/site.js?v=1225"></script>
+  <script defer src="js/xiaotong.js?v=sculpt"></script>
 </head>
 <body>
-  <a class="skip" href="#classic-frame">跳到诗歌地图</a>
-  <header class="research-header">
-    <a class="brand" href="index.html#two-views" aria-label="返回张謇诗路首页"><span class="seal" aria-hidden="true">謇<br>迹</span><span class="brand-label">张謇诗路 · 南通漫游</span></a>
-    <nav class="research-actions" aria-label="页面切换"><a class="exhibit-home" href="exhibit.html#map">展览七境地图</a><a href="shilu.html#archive">返回诗歌档案</a><a id="open-classic" href="../classic/网站.html?v=20261013-poem-relations" target="_blank" rel="noopener noreferrer">单独打开地图 ↗</a></nav>
+  <a class="zs-skip" href="#classic-frame">跳到诗歌地图</a>
+  <header class="zs-head">
+    <a class="zs-brand" href="index.html" aria-label="张謇诗路，南通漫游，回到首页"><i aria-hidden="true">謇<br>迹</i><b>张謇诗路</b><small>南通漫游</small></a>
+    <nav class="zs-nav" aria-label="主要导航">
+      <a href="exhibit.html#map">七境地图</a><a href="poetry.html">诗歌影音</a><a href="exhibit.html#books">江海书架</a><a href="film.html">宣传片</a>
+      <details class="zs-more"><summary>更多<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m1.500 1.500 4.500 4.500 4.500-4.500"/></svg></summary>
+        <div class="zs-more-list"><a href="index.html#route"><b>按地区游览</b><small>从海门到崇川，七个地方</small></a><a href="index.html#explore"><b>漫游路线</b><small>三条现成的走法</small></a><a href="exhibit.html"><b>地方文献展</b><small>江海阅潮生</small></a><a href="shilu.html#archive"><b>诗歌档案</b><small>八首诗与诗境注释</small></a><a href="research.html"><b>诗歌地图</b><small>人物、主题与诗路问答</small></a><a href="film.html"><b>宣传片</b><small>一线江海</small></a><a href="index.html#project"><b>项目纪实</b><small>诗画作品与署名</small></a></div>
+      </details>
+    </nav>
+    <div class="zs-tools">
+      <button class="zs-find" id="searchJump" type="button" aria-label="搜索展览地点与文献"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><span>搜索</span></button>
+      <a class="zs-pass" href="index.html#passport">诗路护照 <span><b data-stamps data-n="0">0</b>/7</span></a>
+    </div>
   </header>
-  <div class="research-context"><strong>诗歌地图</strong><span>找地点 · 读人物 · 看主题 · 问诗路</span></div>
+  <nav class="zs-tabs" aria-label="快速导航"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11 12 4l8.500 7"/><path d="M6 9.500V20h12V9.500"/><path d="M10 20v-5.500h4V20"/></svg>首页</a><a href="exhibit.html#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6.2v13.6L9 17.6l6 2.4 5.5-2.2V4.2L15 6.4z"/><path d="M9 4v13.6M15 6.4V20"/></svg>地图</a><a href="poetry.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v15H6z"/><path d="M14.7 8v6.5M12 8v8.5M9.3 8v5"/><path d="M4 4.5h16M4 19.500h16"/></svg>诗歌</a><a href="exhibit.html#books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5.200c2.700-.9 5.200-.6 7.500 1v13c-2.300-1.600-4.800-1.900-7.500-1z"/><path d="M19.500 5.200c-2.700-.9-5.200-.6-7.500 1v13c2.300-1.600 4.800-1.900 7.500-1z"/></svg>书架</a><a href="index.html#passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="4.500" width="15" height="15" rx="2.500"/><path d="M8.500 9h7M12 9v7M8.500 16h7"/></svg>护照<em data-stamps data-n="0">0</em></a></nav>
+  <div class="research-context"><strong>诗歌地图</strong><span>找地点 · 读人物 · 看主题 · 问诗路</span><nav aria-label="页面切换"><a href="shilu.html#archive">诗歌档案</a><a id="open-classic" href="../classic/网站.html?v=20261013-poem-relations" target="_blank" rel="noopener noreferrer">单独打开地图 ↗</a></nav></div>
   <iframe id="classic-frame" title="张謇诗歌地图" src="../classic/网站.html?v=20261013-poem-relations" loading="eager"></iframe>
   <script>
     const frame=document.getElementById('classic-frame');

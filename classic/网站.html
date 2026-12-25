@@ -4,20 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob: https:; script-src 'self' 'unsafe-inline' https://lib.baomitu.com https://unpkg.com https://cdn.bootcdn.net https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://lib.baomitu.com https://unpkg.com; img-src 'self' file: data: blob: https://webrd01.is.autonavi.com; media-src 'self' file: data: blob:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob: https://webrd01.is.autonavi.com; media-src 'self' file: data: blob:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>通吕运河 · 张謇时空罗盘</title>
-<!-- Leaflet CSS: 360 CDN 国内镜像 -->
-<link rel="stylesheet" href="https://lib.baomitu.com/leaflet/1.9.4/leaflet.css"
-  integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"
-  onerror="this.onerror=null;var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';l.integrity='sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H';l.crossOrigin='anonymous';document.head.appendChild(l);">
-<!-- Leaflet JS -->
-<script src="https://lib.baomitu.com/leaflet/1.9.4/leaflet.js"
-  integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"
-  onerror="var t=this;t.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.integrity='sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH';s.crossOrigin='anonymous';document.head.appendChild(s);"></script>
-<!-- ECharts: BootCDN 国内镜像 -->
-<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.0/echarts.min.js"
-  integrity="sha384-o5uz97et3bErHvpKfD4Jz4n0JfhJDWABFuF4NP+iEEDxE1VwMWJ19QGR0lqFZnr6" crossorigin="anonymous"
-  onerror="var t=this;t.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js';s.integrity='sha384-o5uz97et3bErHvpKfD4Jz4n0JfhJDWABFuF4NP+iEEDxE1VwMWJ19QGR0lqFZnr6';s.crossOrigin='anonymous';document.head.appendChild(s);"></script>
+<!-- Leaflet 1.9.4 与 ECharts 5.5.0 放在站内，不再依赖外部镜像；文件与原校验值一致 -->
+<link rel="stylesheet" href="../assets/vendor/leaflet.css">
+<script src="../assets/vendor/leaflet.js"></script>
+<script src="../assets/vendor/echarts.min.js"></script>
 <style>
 :root {
   --zhu: #A0522D;
@@ -1203,6 +1195,14 @@ button:focus-visible, input:focus-visible { outline:2px solid var(--jin); outlin
   #detail { height:78%; }
   .panel-sub { display:none; }
 }
+</style>
+<style>
+/* 暗底上的小字调亮、调大，读得清 */
+.panel-sub, .poem-place, .panel-footer, button.tab, #graph-subtitle { color: rgba(242, 234, 216, .74) !important; }
+.panel-sub, .poem-place, .panel-footer, #graph-subtitle { font-size: 14px !important; letter-spacing: .04em !important; }
+.poem-seq, .poem-lines-label { color: rgba(226, 190, 84, .95) !important; font-size: 13px !important; }
+button.tab { font-size: 14px !important; }
+#sidebar button, .panel button { font-size: 14.5px; }
 </style>
 </head>
 <body>

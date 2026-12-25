@@ -12,9 +12,12 @@
 | [七境诗歌地图](https://loveeti.top/v3/exhibit.html#map) | 切换街道地图和分区示意图，查地点、非遗、美食与出行。地点详情关联诗文、书目和页码，可打开导航或分享。 |
 | [江海书架](https://loveeti.top/v3/exhibit.html#books) | 按书名、地名或地区查展览书目，从书回到关联地点。 |
 | [诗歌影音](https://loveeti.top/v3/poetry.html) | 读诗、听朗读，查看对应的诗画视频、阅读札记或关系图。 |
+| [动效版《跟着状元公张謇游南通》](https://loveeti.top/v3/jianghai/index.html) | 一根棉线串起的 31 页展示，可翻页、跳章、点地点直达地图。 |
+| [宣传片《一线江海》](https://loveeti.top/v3/film.html) | 分非遗、文旅、人文、风味、新城五章看南通，附素材出处与授权。 |
+| [演讲版《让诗句落地》](https://loveeti.top/talk/) | 对外介绍本站用的网页幻灯片，15 页，方向键放映，按 `P` 看台词，按 `H` 看全部操作。 |
 | [八首诗歌档案](https://loveeti.top/v3/shilu.html#archive) · [经典诗歌地图](https://loveeti.top/v3/research.html) | 按诗题或地点继续读，点选关系图线索，对照原诗。 |
 | [我的诗路护照](https://loveeti.top/v3/#passport) | 自记七境到访、回看观察卡。集齐七境后可生成「我的数字江海印象」。 |
-| [小通导览](https://loveeti.top/v3/#top) | 点右下角带球奔跑的 3D 小通。小通会挥手打招呼，也可在地图地点卡点「问小通」，直接了解该地点。 |
+| [小通导览](https://loveeti.top/v3/#top) | 点右下角的 3D 小通打开对话，他会趴在聊天窗上跟你说话，也可在地图地点卡点「问小通」，直接了解该地点。 |
 
 小通根据站内资料和本地规则回答问题。印章、观察卡和旅人画像保存在当前浏览器。换域名或本地端口时，请回到原来使用的地址查看已有记录。
 
@@ -34,6 +37,8 @@ python3 -m http.server 8879 --bind 127.0.0.1
 
 | 网站版本 | 记录 |
 | --- | --- |
+| 2026-12-25 · 全站改版与新小通 | [版本说明](v3/RELEASE-2026-12-25-REDESIGN.md) |
+| 2026-12-24 · 动效版展示与宣传片 | [版本说明](v3/RELEASE-2026-12-24-JIANGHAI.md) |
 | 2026-11-24 · 小通导览 | [版本说明](v3/RELEASE-2026-11-24-XIAOTONG.md) · [发布标签](https://github.com/zhenghuiyu06/zhangjian-poetry-map/tree/production-2026-11-24-xiaotong) |
 | 2026-11-24 · 首页导航 | [版本说明](v3/RELEASE-2026-11-24.md) · [上一版回退点](https://github.com/zhenghuiyu06/zhangjian-poetry-map/tree/production-2026-11-24-navigation) |
 | 2026-11-22 · 地点影像与诗歌影音 | [版本说明](v3/RELEASE-2026-11-22.md) |

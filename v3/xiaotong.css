@@ -68,28 +68,50 @@
   height: 100%;
   object-fit: contain;
 }
-.xt-launcher .xt-avatar { filter: drop-shadow(0 4px 5px #16352e55); }
 .xt-render { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* 画布比方框大一圈：挥手、起跳、甩尾巴都不会被切掉 */
+.xt-launcher .xt-render { inset: auto; left: -34%; top: -36%; width: 168%; height: 142%; }
 .xt-avatar.is-live img { visibility: hidden; }
+.xt-launcher.is-away { visibility: hidden; }
 
 .xt-dialog {
   position: fixed;
   inset: auto max(20px, env(safe-area-inset-right)) max(20px, var(--xt-keyboard-inset, 0px), env(safe-area-inset-bottom)) auto;
   width: min(424px, calc(100% - 28px));
   max-width: none;
-  height: min(615px, calc(var(--xt-viewport-height, 100dvh) - 32px));
+  height: min(760px, calc(var(--xt-viewport-height, 100dvh) - 32px));
   max-height: none;
   margin: 0;
   padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--xt-ink);
+  font: inherit;
+}
+.xt-dialog.xt-dialog { box-shadow: none; backdrop-filter: none; }
+.xt-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+/* 小通趴在聊天窗的上沿。底下 26 像素叠在窗口上，正好放搭下来的两只手 */
+.xt-stage {
+  position: relative;
+  z-index: 2;
+  width: 250px;
+  height: 176px;
+  margin: 0 0 -26px 4px;
+  cursor: pointer;
+}
+.xt-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid #a6bcb1;
   border-radius: 22px;
   background: var(--xt-paper);
-  color: var(--xt-ink);
   box-shadow: 0 18px 64px #142e2b3f;
-  font: inherit;
 }
-.xt-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.xt-dialog.has-stage .xt-header .xt-avatar { display: none; }
+.xt-dialog.has-stage .xt-header { padding: 30px 14px 12px 20px; }
 .xt-dialog::backdrop { background: #142e2b32; }
 .xt-header {
   display: flex;
@@ -100,19 +122,11 @@
   color: #fff9e9;
 }
 .xt-header .xt-avatar {
-  width: 72px;
+  width: 58px;
   overflow: hidden;
   border: 1px solid #e9e5cf;
   border-radius: 50%;
   background: #f5edda;
-}
-.xt-header .xt-avatar img {
-  position: absolute;
-  top: 4%;
-  left: -47%;
-  width: 194%;
-  height: 194%;
-  max-width: none;
 }
 .xt-heading { flex: 1; min-width: 0; }
 .xt-heading h2 {
@@ -219,12 +233,16 @@
 }
 .xt-dialog button:disabled { opacity: .55; cursor: wait; }
 @media (max-width: 560px) {
-  .xt-launcher { width: 102px; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
-  .xt-dialog { inset-inline: 8px; width: auto; height: min(650px, calc(var(--xt-viewport-height, 100dvh) - 16px)); }
+  .xt-launcher { width: 92px; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .xt-dialog { inset-inline: 8px; width: auto; height: min(740px, calc(var(--xt-viewport-height, 100dvh) - 16px)); }
   .xt-dialog { bottom: max(8px, var(--xt-keyboard-inset, 0px), env(safe-area-inset-bottom)); }
+  .xt-stage { width: 218px; height: 152px; }
   .xt-header { gap: 8px; padding: 10px; }
-  .xt-header .xt-avatar { width: 62px; }
+  .xt-header .xt-avatar { width: 50px; }
 }
+/* 矮窗口（横屏、键盘弹出）留给对话，小通收起来 */
+@media (max-height: 599px) { .xt-stage { height: 0; margin: 0; overflow: hidden; } }
+.xt-dialog.is-short .xt-stage { height: 0; margin: 0; overflow: hidden; }
 @media (max-height: 400px) {
   .xt-header .xt-avatar { display: none; }
   .xt-header { padding-block: 2px; }

@@ -2,11 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta property="og:title" content="江海阅潮生 · 七境诗歌地图">
+  <meta property="og:description" content="循张謇足迹，在地图上读展、找书、规划江海漫游。">
+  <meta property="og:image" content="https://loveeti.top/assets/og-cover.jpg">
   <meta name="description" content="2026 南通市公共图书馆地方文献展线上导览。循张謇足迹，在地图上读展、找书、规划江海漫游。">
   <title>江海阅潮生 · 2026 南通市公共图书馆地方文献展</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=type-20261215">
+  <link rel="stylesheet" href="style.css?v=1225">
   <script defer src="js/data.js?v=copy-20261124"></script>
   <script defer src="js/guide.js?v=walk1"></script><script defer src="js/walks.js?v=2"></script>
   <link rel="stylesheet" href="atlas.css?v=walk2">
@@ -24,18 +28,32 @@
   <script defer src="js/app.js?v=20261214-shihua"></script>
 <link rel="stylesheet" href="review.css?v=walk5">
   <link rel="stylesheet" href="headings.css?v=type-20261215">
-  <link rel="stylesheet" href="xiaotong.css?v=dribble">
+  <link rel="stylesheet" href="xiaotong.css?v=sculpt">
   <link rel="stylesheet" href="polish.css?v=20261125-b">
   <link rel="stylesheet" href="poetry-notes.css?v=type-20261215">
+  <link rel="stylesheet" href="site.css?v=1225">
+  <link rel="stylesheet" href="exhibit.css?v=1225">
   <script defer src="js/polish.js?v=20261125"></script>
-  <script defer src="js/xiaotong.js?v=dribble"></script>
+  <script defer src="js/site.js?v=1225"></script>
+  <script defer src="js/exhibit-nav.js?v=1225"></script>
+  <script defer src="js/xiaotong.js?v=sculpt"></script>
 </head>
 <body>
-  <a class="skip" href="#why">跳到展览内容</a>
-  <header class="masthead"><div class="frame masthead-inner">
-    <a class="identity" href="#top"><span class="brand-icon" aria-hidden="true">潮</span><span>江海阅潮生<small>地方文献展 · 线上导览</small></span></a>
-    <nav aria-label="主导航"><a href="index.html">张謇诗路</a><a href="#map" aria-current="page">七境诗歌地图</a><a href="poetry.html">诗歌影音</a><a href="#books">江海书架</a><a href="#travel">怎么去</a></nav>
-  </div></header>
+  <a class="zs-skip" href="#map">跳到七境地图</a>
+  <header class="zs-head">
+    <a class="zs-brand" href="index.html" aria-label="张謇诗路，南通漫游，回到首页"><i aria-hidden="true">謇<br>迹</i><b>张謇诗路</b><small>南通漫游</small></a>
+    <nav class="zs-nav" aria-label="主要导航">
+      <a href="exhibit.html#map" aria-current="page">七境地图</a><a href="poetry.html">诗歌影音</a><a href="exhibit.html#books">江海书架</a><a href="film.html">宣传片</a>
+      <details class="zs-more"><summary>更多<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m1.500 1.500 4.500 4.500 4.500-4.500"/></svg></summary>
+        <div class="zs-more-list"><a href="index.html#route"><b>按地区游览</b><small>从海门到崇川，七个地方</small></a><a href="index.html#explore"><b>漫游路线</b><small>三条现成的走法</small></a><a href="exhibit.html"><b>地方文献展</b><small>江海阅潮生</small></a><a href="shilu.html#archive"><b>诗歌档案</b><small>八首诗与诗境注释</small></a><a href="research.html"><b>诗歌地图</b><small>人物、主题与诗路问答</small></a><a href="film.html"><b>宣传片</b><small>一线江海</small></a><a href="index.html#project"><b>项目纪实</b><small>诗画作品与署名</small></a></div>
+      </details>
+    </nav>
+    <div class="zs-tools">
+      <button class="zs-find" id="searchJump" type="button" aria-label="搜索展览地点与文献"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><span>搜索</span></button>
+      <a class="zs-pass" href="index.html#passport">诗路护照 <span><b data-stamps data-n="0">0</b>/7</span></a>
+    </div>
+  </header>
+  <nav class="zs-tabs" aria-label="快速导航"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11 12 4l8.500 7"/><path d="M6 9.500V20h12V9.500"/><path d="M10 20v-5.500h4V20"/></svg>首页</a><a href="exhibit.html#map" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6.2v13.6L9 17.6l6 2.4 5.5-2.2V4.2L15 6.4z"/><path d="M9 4v13.6M15 6.4V20"/></svg>地图</a><a href="poetry.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v15H6z"/><path d="M14.7 8v6.5M12 8v8.5M9.3 8v5"/><path d="M4 4.5h16M4 19.500h16"/></svg>诗歌</a><a href="exhibit.html#books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5.200c2.700-.9 5.200-.6 7.500 1v13c-2.300-1.600-4.800-1.900-7.500-1z"/><path d="M19.500 5.200c-2.700-.9-5.200-.6-7.500 1v13c2.300-1.600 4.800-1.900 7.500-1z"/></svg>书架</a><a href="index.html#passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="4.500" width="15" height="15" rx="2.500"/><path d="M8.500 9h7M12 9v7M8.500 16h7"/></svg>护照<em data-stamps data-n="0">0</em></a></nav>
   <main id="top" class="frame">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy"><div class="eyebrow"><span>2026.11.20</span> 南通 · 地方文献展</div>
@@ -44,11 +62,11 @@
         <div class="actions"><a class="button primary" href="#map">打开七境诗歌地图 <span aria-hidden="true">↘</span></a><a class="button" href="#books">逛逛江海书架</a></div>
         <p class="host">主办单位 · 南通市图书馆</p>
       </div>
-      <figure class="hero-art"><picture><source media="(max-width: 800px)" srcset="assets/hero-860.webp"><img src="assets/hero-1400.webp" width="1400" height="976" fetchpriority="high" alt="展览主视觉：蓝绿色的江海阅潮生题字、沿江城市与张謇塑像"></picture><figcaption>01 / 2026 地方文献展主视觉</figcaption></figure>
+      <figure class="hero-art"><picture><source media="(max-width: 800px)" srcset="assets/hero-860.webp"><img src="assets/hero-1400.webp" width="1400" height="976" fetchpriority="high" alt="展览主视觉：蓝绿色的江海阅潮生题字、沿江城市与张謇塑像"></picture><figcaption>2026 地方文献展主视觉</figcaption></figure>
     </section>
     <div class="ribbon-head"><span class="eyebrow">按地区游览</span></div>
     <div id="ribbons" class="ribbons" aria-label="七境入口"></div>
-    <section class="section intro" id="why"><div><p class="eyebrow">展览序厅</p><h2 class="site-heading">从书页走到南通</h2></div><div><p>循张謇足迹读地方文献，再去地图上的七境找一处想走访的地方。</p></div></section>
+    <nav class="ex-nav" id="why" aria-label="展览分区"><p>循张謇足迹读地方文献，再去地图上的七境找一处想走访的地方。</p><div><a href="#map">七境地图</a><a href="#timeline">足迹年表</a><a href="#firsts">文献里的“第一”</a><a href="#books">江海书架</a><a href="#travel">怎么去</a><a href="#play">一起玩</a></div></nav>
     <section class="section" id="map"><div class="section-heading"><div><p class="eyebrow">从地点找文献</p><h2 class="site-heading">七境诗歌地图</h2></div><p>选一境，查张謇足迹、地方非遗、美食和出行。</p></div>
       <p class="muted" id="map-bookmark-status" role="status" hidden>这个旧地点不在本期目录里，可以按地名查找。</p>
       <div class="map-layout">
@@ -75,21 +93,29 @@
       </div>
       <noscript><p>启用 JavaScript 可查看七境诗歌地图和书架；也可打开<a href="index.html">张謇诗路</a>。</p></noscript>
     </section>
-    <section class="section" id="timeline"><div class="section-heading"><div><p class="eyebrow">03 / 循年寻迹</p><h2 class="site-heading">足迹年表</h2></div><p>生于海门，到江海各处办实业、兴教育。</p></div><ol class="timeline" id="timeline-list"></ol></section>
-    <section class="section" id="firsts"><div class="section-heading"><div><p class="eyebrow">04 / 近代开创</p><h2 class="site-heading">文献里的“第一”</h2></div></div><div class="first-grid" id="first-list"></div></section>
+    <section class="section" id="timeline"><div class="section-heading"><div><p class="eyebrow">循年寻迹</p><h2 class="site-heading">足迹年表</h2></div><p>生于海门，到江海各处办实业、兴教育。</p></div><ol class="timeline" id="timeline-list"></ol></section>
+    <section class="section" id="firsts"><div class="section-heading"><div><p class="eyebrow">近代开创</p><h2 class="site-heading">文献里的“第一”</h2></div></div><div class="first-grid" id="first-list"></div></section>
     <section class="section" id="books"><div class="section-heading"><div><p class="eyebrow">把地图读成书</p><h2 class="site-heading">江海书架</h2></div><p>按书名或地名找书。</p></div>
       <div class="book-controls"><label>搜索文献<input type="search" id="book-query" placeholder="如：水绘园、古镇余西、濠河"></label><label>展区<select id="book-region"></select></label></div>
       <p id="book-count" role="status" class="muted"></p><div id="book-grid" class="book-grid"></div><button class="button" id="book-more" type="button" hidden>更多书目</button>
     </section>
-    <section class="section" id="travel"><div class="section-heading"><div><p class="eyebrow">06 / 把书里的地方走一遍</p><h2 class="site-heading">怎么去</h2></div><p>先看抵达方式，再打开地图确认最后一段。<br>出发前请查 <a href="https://www.12306.cn/" target="_blank" rel="noopener">12306 ↗</a>。</p></div><div id="travel-list" class="travel-grid"></div></section>
-    <section class="section" id="play"><div class="section-heading"><div><p class="eyebrow">07 / 带一页记忆回家</p><h2 class="site-heading">一起玩</h2></div><p>盖一枚个人印章，答一道展览题。</p></div><div class="play-grid">
+    <section class="section" id="travel"><div class="section-heading"><div><p class="eyebrow">把书里的地方走一遍</p><h2 class="site-heading">怎么去</h2></div><p>先看抵达方式，再打开地图确认最后一段。<br>出发前请查 <a href="https://www.12306.cn/" target="_blank" rel="noopener">12306 ↗</a>。</p></div><div id="travel-list" class="travel-grid"></div></section>
+    <section class="section" id="play"><div class="section-heading"><div><p class="eyebrow">带一页记忆回家</p><h2 class="site-heading">一起玩</h2></div><p>盖一枚个人印章，答一道展览题。</p></div><div class="play-grid">
       <article class="card"><h3>我的诗路护照</h3><p id="stamp-count" role="status">读取本机记录…</p><div id="stamps" class="stamp-row"></div><p class="muted">印章为个人自记，只保存于当前浏览器。</p><a href="index.html#passport">查看诗路护照与数字江海印象 ↗</a></article>
       <article class="card" id="ask"><h3>诗路问答</h3><form id="catalog-question"><label for="ask-input">查书目、页码或展览配诗地点</label><input id="ask-input" name="question" type="search" required maxlength="100" placeholder="《盆松》配在哪里？"><button class="button" type="submit">查询</button></form><p class="muted">也可以问“大生三厂的书目”或“《过排河观》的诗地关系”。</p><div id="catalog-answer" aria-live="polite"></div></article>
       <article class="card"><h3>展览小问答</h3><div id="quiz"></div><p id="quiz-result" role="status"></p></article>
       <article class="card" id="poems"><h3>张謇诗歌</h3><p><a href="poetry.html">诗歌影音与年谱</a></p><a href="shilu.html#archive">读诗与听朗读</a> · <a href="research.html">原诗歌地图</a></article>
     </div></section>
   </main>
-  <footer class="footer"><nav class="frame" aria-label="相关页面"><a href="index.html">返回张謇诗路 ↗</a>　<a href="index.html#project">项目纪实 ↗</a>　<a href="index.html#method">数字人文五步法 ↗</a></nav></footer>
+  <footer class="zs-foot"><div class="zs-foot-in">
+    <div class="zs-foot-cols">
+      <div><h2>张謇诗路 · 南通漫游</h2><p>翻开张謇的诗，走读南通七个地方。南通大学数字人文学生团队制作。</p></div>
+      <div><h3>走读</h3><ul><li><a href="exhibit.html#map">七境诗歌地图</a></li><li><a href="index.html#explore">漫游路线</a></li><li><a href="exhibit.html#travel">怎么去</a></li><li><a href="index.html#passport">我的诗路护照</a></li></ul></div>
+      <div><h3>读诗</h3><ul><li><a href="poetry.html">诗歌影音</a></li><li><a href="shilu.html#archive">诗歌档案</a></li><li><a href="research.html">诗歌地图</a></li><li><a href="exhibit.html#books">江海书架</a></li></ul></div>
+      <div><h3>关于</h3><ul><li><a href="index.html#project">项目纪实</a></li><li><a href="index.html#method">数字人文五步法</a></li><li><a href="film.html">宣传片《一线江海》</a></li><li><a href="film.html#credits">素材出处与授权</a></li></ul></div>
+    </div>
+    <div class="zs-foot-end"><span>地方文献展主办：南通市图书馆</span><span>护照与观察卡只保存在你自己的浏览器里</span></div>
+  </div></footer>
   <dialog id="place-dialog" aria-labelledby="place-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="关闭地点详情">×</button></form><div id="place-content"></div></div></dialog>
 </body>
 </html>

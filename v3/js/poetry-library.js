@@ -39,6 +39,16 @@
   const reader = document.querySelector('#reader');
   const count = document.querySelector('#result-count');
   let current;
+  let sink = reader;                       // 正在往哪个分区里放东西
+  function part(name, title, fill) {
+    const box = element('section');
+    box.className = 'r-part r-' + name;
+    if (title) box.append(element('h3', title));
+    sink = box;
+    fill();
+    sink = reader;
+    if (box.childElementCount > (title ? 1 : 0)) reader.append(box);
+  }
   reader.addEventListener('play', event => {
     for (const control of reader.querySelectorAll('audio,video')) {
       if (control !== event.target) control.pause();
@@ -56,20 +66,19 @@
     const details = element('details');
     details.append(element('summary', group));
     for (const paragraph of paragraphs) details.append(element('p', paragraph));
-    reader.append(details);
+    sink.append(details);
   }
 
   function player(tag, src, caption, poster) {
     const figure = element('figure');
     const control = element(tag);
     control.controls = true;
-    control.preload = 'metadata';
+    control.preload = 'none';
     control.src = src;
     control.setAttribute('aria-label', caption);
-    if (poster) control.poster = poster;
-    if (tag === 'video') control.playsInline = true;
-    figure.append(element('figcaption', caption), control);
-    reader.append(figure);
+    if (tag === 'video') { control.playsInline = true; control.poster = poster || src.replace(/\.mp4$/, '.jpg'); }
+    figure.append(control, element('figcaption', caption));
+    sink.append(figure);
   }
 
   function picture(src, alt) {
@@ -77,6 +86,7 @@
     image.src = src;
     image.alt = alt;
     image.loading = 'lazy';
+    image.decoding = 'async';
     const link = element('a');
     link.href = src;
     link.setAttribute('aria-label', '放大查看：' + alt);
@@ -91,7 +101,7 @@
     const hint = element('span', '点击图片放大细读 ↗');
     hint.className = 'zoom-hint';
     figure.append(link, hint);
-    reader.append(figure);
+    sink.append(figure);
   }
 
   function renderLinkedPlaces(work) {
@@ -115,7 +125,7 @@
       grid.append(card);
     }
     section.append(grid);
-    reader.append(section);
+    sink.append(section);
   }
 
   function show(work) {
@@ -127,62 +137,75 @@
       reader.append(element('p', '没有找到相符的作品。可更换关键词或呈现形式。'));
       return;
     }
-    reader.append(element('h2', work.title));
-    if (work.selection) reader.append(element('p', work.selection));
-    if (work.lines?.length) {
+    const head = element('header');
+    head.className = 'r-head';
+    head.append(element('h2', work.title));
+    if (work.selection) head.append(element('p', work.selection));
+    reader.append(head);
+    if (work.lines?.length) part('verse', '', () => {
       const toolbar = element('div');
       toolbar.className = 'verse-toolbar';
       const label = element('span', '张謇原诗');
       label.className = 'verse-toolbar-label';
-      const toggle = element('button', '切换竖排');
+      const toggle = element('button');
       toggle.type = 'button';
       toggle.className = 'verse-mode-btn';
-      toggle.setAttribute('aria-pressed', 'false');
       toolbar.append(label, toggle);
       const stage = element('div');
       stage.className = 'verse-stage';
+      stage.tabIndex = 0;
       const verse = element('div');
       verse.className = 'library-verse';
-      for (const line of work.lines) verse.append(element('div', line));
+      // 竖排时一句一列：逗号、句号后面断开
+      for (const line of work.lines) {
+        const row = element('div');
+        for (const half of line.split(/(?<=[，。？！；])/)) if (half) row.append(element('span', half));
+        verse.append(row);
+      }
       stage.append(verse);
-      toggle.addEventListener('click', () => {
-        const vertical = stage.classList.toggle('is-vertical');
+      const halves = verse.querySelectorAll('span').length;
+      sink.classList.toggle('is-long', halves > 8);
+      const turn = vertical => {
+        stage.classList.toggle('is-vertical', vertical);
         toggle.setAttribute('aria-pressed', String(vertical));
         toggle.textContent = vertical ? '切换横排' : '切换竖排';
-      });
-      reader.append(toolbar, stage);
-    }
-    renderLinkedPlaces(work);
-    if (work.description) reader.append(element('p', work.description));
-    if (work.source) reader.append(element('p', work.source));
-    if (work.audio) {
-      reader.append(element('h3', '诗歌朗读'));
-      player('audio', work.audio, '《' + work.title + '》朗读');
-    }
-    if (work.talk) {
-      reader.append(element('h3', '播客'));
-      player('audio', ...work.talk);
-    }
-    if (work.films?.length) {
-      reader.append(element('h3', work.chronicle ? '年谱影像' : '视频'));
-      for (const film of work.films) {
-        const caption = [film.label, film.credit].filter(Boolean).join(' · ');
-        player('video', film.src, caption, film.poster);
+        if (vertical) stage.scrollLeft = stage.scrollWidth;
+      };
+      toggle.addEventListener('click', () => turn(!stage.classList.contains('is-vertical')));
+      // 竖排的列宽跟着纸宽走，一首诗尽量一眼看全
+      new ResizeObserver(() => { if (stage.clientWidth) stage.style.setProperty('--col', Math.max(38, Math.min(56, Math.floor((stage.clientWidth - 60) / halves))) + 'px'); }).observe(stage);
+      sink.append(toolbar, stage);
+      if (work.source) sink.append(Object.assign(element('p', work.source), { className: 'r-source' }));
+      turn(matchMedia('(min-width: 900px)').matches && halves <= 24);
+    });
+    if (work.description) part('about', '', () => sink.append(element('p', work.description)));
+    if (work.films?.length) part('films', work.chronicle ? '年谱影像' : '看视频', () => {
+      for (const film of work.films) player('video', film.src, [film.label, film.credit].filter(Boolean).join(' · '), film.poster);
+    });
+    if (work.audio || work.talk) part('listen', '听一听', () => {
+      if (work.audio) player('audio', work.audio, '《' + work.title + '》朗读');
+      if (work.talk) player('audio', work.talk[0], '播客 · ' + work.talk[1]);
+    });
+    part('places', '', () => renderLinkedPlaces(work));
+    if (work.art?.length) part('art', '诗画配图', () => { for (const [src, alt] of work.art) picture(src, alt); });
+    if (work.graph) part('graph', '诗歌关系图', () => picture(work.graph, '《' + work.title + '》关系图'));
+    part('notes', '', () => {
+      if (work.note) notes('阅读提示', [work.note]);
+      notes('《张謇诗画人生》选注', work.bookNotes);
+      const annotations = Object.entries(work.annotations || {}).filter(([group]) => group !== '创作背景');
+      if (annotations.length) sink.append(element('h3', '项目阅读札记'));
+      for (const [group, paragraphs] of annotations) notes(group, paragraphs);
+    });
+    const step = works.filter(item => [...list.children].some(link => link.dataset.title === item.title)), at = step.indexOf(work);
+    if (step.length > 1 && at >= 0) part('step', '', () => {
+      for (const [other, word] of [[step[at - 1], '上一首'], [step[at + 1], '下一首']]) {
+        if (!other) { sink.append(element('span')); continue; }
+        const link = element('a');
+        link.href = '#' + encodeURIComponent(other.title);
+        link.append(element('small', word), other.title);
+        sink.append(link);
       }
-    }
-    if (work.art?.length) {
-      reader.append(element('h3', '诗画配图'));
-      for (const [src, alt] of work.art) picture(src, alt);
-    }
-    if (work.graph) {
-      reader.append(element('h3', '诗歌关系图'));
-      picture(work.graph, '《' + work.title + '》关系图');
-    }
-    if (work.note) notes('阅读提示', [work.note]);
-    notes('《张謇诗画人生》选注', work.bookNotes);
-    const annotations = Object.entries(work.annotations || {}).filter(([group]) => group !== '创作背景');
-    if (annotations.length) reader.append(element('h3', '项目阅读札记'));
-    for (const [group, paragraphs] of annotations) notes(group, paragraphs);
+    });
     window.ZJPolish?.animateSwap(reader);
   }
 
@@ -204,11 +227,16 @@
     for (const work of filtered) {
       const link = element('a', work.title);
       link.href = '#' + encodeURIComponent(work.title);
+      link.dataset.title = work.title;
+      const has = [work.films && '看', (work.audio || work.talk) && '听', (work.art || work.graph) && '图'].filter(Boolean);
+      if (has.length) link.append(element('small', has.join(' ')));
       if (work === selected) link.setAttribute('aria-current', 'true');
       fragment.append(link);
     }
     list.replaceChildren(fragment);
     show(selected);
+    const mark = list.querySelector('[aria-current]');
+    if (mark) list.scrollTo({ top: mark.offsetTop - list.clientHeight / 3, left: mark.offsetLeft - list.clientWidth / 3 });
   }
 
   function search() {
@@ -218,7 +246,7 @@
 
   function navigate() {
     const requested = byTitle.get(hashTitle());
-    if (requested && ![...list.children].some(link => link.textContent === requested.title)) {
+    if (requested && ![...list.children].some(link => link.dataset.title === requested.title)) {
       query.value = '';
       format.value = '';
     }
@@ -230,7 +258,7 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    update(byTitle.get(link.textContent));
+    update(byTitle.get(link.dataset.title));
     reader.focus({ preventScroll: true });
     if (window.matchMedia('(max-width:720px)').matches) reader.scrollIntoView({ block: 'start' });
   });
